@@ -1,13 +1,14 @@
-type Job = {
-    title: string;
-    company: string;
-    experience: string;
-    location: string;
-    salary: string;
-    posted: string;
-    skills: string[];
-    url: string;
-};
+import { Job } from "../models/Job";
+// type Job = {
+//     title: string;
+//     company: string;
+//     experience: string;
+//     location: string;
+//     salary: string;
+//     posted: string;
+//     skills: string[];
+//     url: string;
+// };
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
@@ -56,11 +57,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         });
 
     });
+    
 
-    sendResponse({
-        success: true,
-        jobs
-    });
+    const uniqueJobs = jobs.filter(
+    (job, index, self) =>
+        index === self.findIndex(j => j.url === job.url)
+);
 
-    return true;
+sendResponse({
+    success: true,
+    jobs: uniqueJobs
+});
+
+return true;
 });

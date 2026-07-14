@@ -26,9 +26,12 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       url
     });
   });
+  const uniqueJobs = jobs.filter(
+    (job, index, self) => index === self.findIndex((j) => j.url === job.url)
+  );
   sendResponse({
     success: true,
-    jobs
+    jobs: uniqueJobs
   });
   return true;
 });

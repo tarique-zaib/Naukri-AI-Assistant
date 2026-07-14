@@ -1,1 +1,21 @@
-export interface Job {id:string;title:string;company:string;experience:string;location:string;salary?:string;description:string;skills:string[];posted:string;url:string;}
+export interface Job {
+
+    title: string;
+
+    company: string;
+
+    experience: string;
+
+    location: string;
+
+    salary: string;
+
+    posted: string;
+
+    skills: string[];
+
+    url: string;
+
+    score?: number;
+
+}
