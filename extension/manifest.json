@@ -1,10 +1,35 @@
 {
-  "manifest_version":3,
-  "name":"Naukri AI Assistant",
-  "version":"0.1.0",
-  "permissions":["storage","tabs","activeTab","scripting"],
-  "host_permissions":["https://*.naukri.com/*"],
-  "background":{"service_worker":"background.js","type":"module"},
-  "action":{"default_popup":"popup.html"},
-  "content_scripts":[{"matches":["https://*.naukri.com/*"],"js":["content.js"]}]
+  "manifest_version": 3,
+  "name": "Naukri AI Assistant",
+  "description": "Personal Naukri Job Assistant",
+  "version": "0.1.0",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "https://*.naukri.com/*"
+  ],
+
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+
+  "options_page": "src/options/options.html",
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.naukri.com/*"
+      ],
+      "js": [
+        "dist/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
 }

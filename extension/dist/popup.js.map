@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../src/popup/popup.ts"],
+  "sourcesContent": ["const scanButton = document.getElementById(\"scanBtn\") as HTMLButtonElement;\nconst status = document.getElementById(\"status\") as HTMLDivElement;\n\nscanButton.addEventListener(\"click\", () => {\n    status.textContent = \"Scan button clicked!\";\n});"],
+  "mappings": ";AAAA,IAAM,aAAa,SAAS,eAAe,SAAS;AACpD,IAAM,SAAS,SAAS,eAAe,QAAQ;AAE/C,WAAW,iBAAiB,SAAS,MAAM;AACvC,SAAO,cAAc;AACzB,CAAC;",
+  "names": []
+}
