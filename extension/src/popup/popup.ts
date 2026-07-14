@@ -1,6 +1,46 @@
 import { Job } from "../models/Job";
 import { ScoreService } from "../services/ScoreService";
+const selectedJobs: Job[] = [];
 window.addEventListener("DOMContentLoaded", async () => {
+
+    const applySelected =
+    document.getElementById(
+        "applySelected"
+    ) as HTMLButtonElement;
+
+    applySelected.addEventListener("click", () => {
+
+    chrome.runtime.sendMessage({
+
+        type: "START_APPLY",
+
+        jobs: selectedJobs
+
+    });
+
+});
+const openSelected =
+    document.getElementById(
+        "openSelected"
+    ) as HTMLButtonElement;
+
+openSelected.addEventListener(
+    "click",
+    () => {
+
+        selectedJobs.forEach(job => {
+
+            chrome.tabs.create({
+
+                url: job.url,
+                active: false
+
+            });
+
+        });
+
+    }
+);
 
     const button =
         document.getElementById("scanBtn") as HTMLButtonElement;
@@ -45,6 +85,11 @@ window.addEventListener("DOMContentLoaded", async () => {
                 }
 
                 jobsDiv.innerHTML = "";
+                selectedJobs.length = 0;
+
+              (
+                  document.getElementById("selectedCount")!
+              ).textContent = "Selected : 0";
 
                 status.textContent =
                     `${response.jobs.length} jobs found`;
@@ -74,7 +119,6 @@ else
                         document.createElement("div");
                         div.style.borderLeft =
     `6px solid ${color}`;
-                        job.score = ScoreService.calculate(job);
 
                     div.className = "job";
 
@@ -82,7 +126,7 @@ else
 <div style="
 font-size:20px;
 font-weight:bold;
-color:{color};
+color:${color};
 margin-bottom:6px;">
 
 ⭐ ${score}%
@@ -90,7 +134,19 @@ margin-bottom:6px;">
 </div>
 
 
-<h3>${job.title}</h3>
+<div style="margin-bottom:8px;">
+
+<label>
+
+<input
+type="checkbox"
+class="jobCheck">
+
+<b>${job.title}</b>
+
+</label>
+
+</div>
 
 <div><b>Company:</b> ${job.company}</div>
 
@@ -121,6 +177,40 @@ Open Job
 `;
 
                     jobsDiv.appendChild(div);
+                    const checkbox =
+    div.querySelector(".jobCheck") as HTMLInputElement;
+
+checkbox.addEventListener("change", () => {
+
+    job.selected = checkbox.checked;
+
+    if (checkbox.checked) {
+
+        if (!selectedJobs.includes(job)) {
+
+            selectedJobs.push(job);
+
+        }
+
+    }
+    else {
+
+        const index =
+            selectedJobs.indexOf(job);
+
+        if (index >= 0)
+            selectedJobs.splice(index,1);
+
+    }
+
+    (
+        document.getElementById(
+            "selectedCount"
+        )!
+    ).textContent =
+        `Selected : ${selectedJobs.length}`;
+
+});
                     const openButton = div.querySelector(".openBtn") as HTMLButtonElement;
 
 openButton.addEventListener("click", () => {

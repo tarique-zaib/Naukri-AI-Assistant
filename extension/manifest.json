@@ -3,7 +3,10 @@
   "name": "Naukri AI Assistant",
   "description": "Personal Naukri Job Assistant",
   "version": "0.1.0",
-
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
   "permissions": [
     "storage",
     "tabs",

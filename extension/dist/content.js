@@ -1,5 +1,32 @@
 // src/content/index.ts
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (request.type === "FIND_APPLY_BUTTON") {
+    const selectors = [
+      "button.styles_apply-button__",
+      "button[data-testid='apply-button']",
+      "button.apply-button",
+      "button"
+    ];
+    for (const selector of selectors) {
+      const buttons = document.querySelectorAll(selector);
+      for (const btn of buttons) {
+        const text = btn.textContent?.trim().toLowerCase();
+        if (text === "apply" || text === "apply now") {
+          sendResponse({
+            success: true,
+            text,
+            found: true
+          });
+          return true;
+        }
+      }
+    }
+    sendResponse({
+      success: false,
+      found: false
+    });
+    return true;
+  }
   if (request.type !== "SCAN_JOBS") {
     return;
   }

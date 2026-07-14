@@ -6,6 +6,7 @@ const ctx = {
     entryPoints: {        
         content: "src/content/index.ts",
         popup: "src/popup/popup.ts",
+        background: "src/background/index.ts",
         options: "src/options/options.ts"
     },
 

@@ -17,5 +17,6 @@ export interface Job {
     url: string;
 
     score?: number;
+    selected?: boolean;
 
 }
