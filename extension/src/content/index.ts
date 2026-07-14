@@ -11,6 +11,50 @@ import { Job } from "../models/Job";
 // };
 
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+if (request.type === "CLICK_APPLY_BUTTON") {
+
+    const selectors = [
+        "button.styles_apply-button__",
+        "button[data-testid='apply-button']",
+        "button.apply-button",
+        "button"
+    ];
+
+    for (const selector of selectors) {
+
+        const buttons = document.querySelectorAll(selector);
+
+        for (const button of buttons) {
+
+            const text =
+                button.textContent?.trim().toLowerCase();
+
+            if (
+                text === "apply" ||
+                text === "apply now"
+            ) {
+
+                (button as HTMLButtonElement).click();
+
+                sendResponse({
+                    success: true
+                });
+
+                return true;
+
+            }
+
+        }
+
+    }
+
+    sendResponse({
+        success: false
+    });
+
+    return true;
+
+}
 if (request.type === "FIND_APPLY_BUTTON") {
 
     const selectors = [

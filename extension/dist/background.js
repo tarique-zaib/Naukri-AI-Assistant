@@ -22,8 +22,32 @@ async function startApply(jobs) {
     const response = await chrome.tabs.sendMessage(tab.id, {
       type: "FIND_APPLY_BUTTON"
     });
+    if (response?.success) {
+      console.log("Apply button found");
+      const applied = await chrome.tabs.sendMessage(
+        tab.id,
+        {
+          type: "CLICK_APPLY_BUTTON"
+        }
+      );
+      await sleep(5e3);
+      await chrome.tabs.remove(tab.id);
+      console.log(applied);
+      console.log({
+        title: job.title,
+        company: job.company,
+        status: applied?.success ? "Applied" : "Skipped"
+      });
+    } else {
+      console.log("No Apply Button");
+    }
     console.log(response);
   }
+}
+function sleep(ms) {
+  return new Promise(
+    (resolve) => setTimeout(resolve, ms)
+  );
 }
 function waitForComplete(tabId) {
   return new Promise((resolve) => {
