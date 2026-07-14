@@ -5,6 +5,7 @@
     "moduleResolution": "Bundler",
     "strict": true,
     "skipLibCheck": true,
+    "types": ["chrome"],
     "lib": [
       "ES2022",
       "DOM"

@@ -1,20 +1,35 @@
-// src/parsers/NaukriParser.ts
-var NaukriParser = class {
-  parse() {
-    const jobs = [];
-    document.querySelectorAll(".cust-job-tuple").forEach((card) => {
-      const t = card.querySelector("a.title");
-      if (!t) return;
-      jobs.push({ id: t.href.match(/-(\d+)$/)?.[1] ?? crypto.randomUUID(), title: t.textContent?.trim() ?? "", company: card.querySelector(".comp-name")?.textContent?.trim() ?? "", experience: card.querySelector(".expwdth")?.textContent?.trim() ?? "", location: card.querySelector(".locWdth")?.textContent?.trim() ?? "", salary: "", description: card.querySelector(".job-desc")?.textContent?.trim() ?? "", skills: Array.from(card.querySelectorAll(".tag-li")).map((x) => x.textContent?.trim() ?? "").filter(Boolean), posted: card.querySelector(".job-post-day")?.textContent?.trim() ?? "", url: t.href });
-    });
-    return jobs;
-  }
-};
-
 // src/content/index.ts
-chrome.runtime.onMessage.addListener((m, _, send) => {
-  if (m.type !== "SCAN_JOBS") return;
-  send({ success: true, jobs: new NaukriParser().parse() });
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (request.type !== "SCAN_JOBS") {
+    return;
+  }
+  const jobs = [];
+  document.querySelectorAll(".cust-job-tuple").forEach((card) => {
+    const title = card.querySelector(".title")?.textContent?.trim() ?? "";
+    const company = card.querySelector(".comp-name")?.textContent?.trim() ?? "";
+    const experience = card.querySelector(".expwdth")?.textContent?.trim() ?? "";
+    const location = card.querySelector(".locWdth")?.textContent?.trim() ?? "";
+    const salary = card.querySelector(".sal")?.textContent?.trim() ?? "";
+    const posted = card.querySelector(".job-post-day")?.textContent?.trim() ?? "";
+    const url = card.querySelector(".title")?.href ?? "";
+    const skills = Array.from(
+      card.querySelectorAll(".tag-li")
+    ).map((x) => x.textContent?.trim() ?? "");
+    jobs.push({
+      title,
+      company,
+      experience,
+      location,
+      salary,
+      posted,
+      skills,
+      url
+    });
+  });
+  sendResponse({
+    success: true,
+    jobs
+  });
   return true;
 });
 //# sourceMappingURL=content.js.map

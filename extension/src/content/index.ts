@@ -1,2 +1,66 @@
-import {NaukriParser} from "../parsers/NaukriParser";
-chrome.runtime.onMessage.addListener((m,_,send)=>{if(m.type!=="SCAN_JOBS")return;send({success:true,jobs:new NaukriParser().parse()});return true;});
+type Job = {
+    title: string;
+    company: string;
+    experience: string;
+    location: string;
+    salary: string;
+    posted: string;
+    skills: string[];
+    url: string;
+};
+
+chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+
+    if (request.type !== "SCAN_JOBS") {
+        return;
+    }
+
+    const jobs: Job[] = [];
+
+    document.querySelectorAll(".cust-job-tuple").forEach(card => {
+
+        const title =
+            card.querySelector(".title")?.textContent?.trim() ?? "";
+
+        const company =
+            card.querySelector(".comp-name")?.textContent?.trim() ?? "";
+
+        const experience =
+            card.querySelector(".expwdth")?.textContent?.trim() ?? "";
+
+        const location =
+            card.querySelector(".locWdth")?.textContent?.trim() ?? "";
+
+        const salary =
+            card.querySelector(".sal")?.textContent?.trim() ?? "";
+
+        const posted =
+            card.querySelector(".job-post-day")?.textContent?.trim() ?? "";
+
+        const url =
+            (card.querySelector(".title") as HTMLAnchorElement)?.href ?? "";
+
+        const skills = Array.from(
+            card.querySelectorAll(".tag-li")
+        ).map(x => x.textContent?.trim() ?? "");
+
+        jobs.push({
+            title,
+            company,
+            experience,
+            location,
+            salary,
+            posted,
+            skills,
+            url
+        });
+
+    });
+
+    sendResponse({
+        success: true,
+        jobs
+    });
+
+    return true;
+});
